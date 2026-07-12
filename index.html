@@ -33,6 +33,7 @@
             max-width: 950px;
             width: 100%;
             text-align: center;
+            position: relative;
         }
 
         /* Title Style */
@@ -200,7 +201,7 @@
             justify-content: center;
             align-items: center;
             background: rgba(0, 0, 0, 0.4);
-            padding: 25px 35px;
+            padding: 20px 30px;
             border-radius: 18px;
             border-left: 5px solid #38ef7d;
             min-width: 260px;
@@ -216,10 +217,193 @@
         }
 
         .digital-date {
-            margin-top: 10px;
+            margin-top: 5px;
             font-size: 1rem;
             color: #a0a5c1;
             letter-spacing: 1px;
+        }
+
+        /* বাংলা বার স্টাইল */
+        .bangla-day-box {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #ffb703;
+            background: rgba(255, 183, 3, 0.1);
+            padding: 4px 15px;
+            border-radius: 20px;
+            border: 1px dashed rgba(255, 183, 3, 0.3);
+        }
+
+        /* Layout for Calendar & Counters Group */
+        .main-content-layout {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        /* Left Section (Calendar + Special Dates) Wrapper */
+        .left-calendar-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            flex: 1;
+            min-width: 300px;
+            max-width: 380px;
+        }
+
+        /* Interactive Calendar Container */
+        .calendar-container {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            border-top: 4px solid #ffb703;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .calendar-header h3 {
+            font-size: 1.2rem;
+            color: #ffb703;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .calendar-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .calendar-btn:hover {
+            background: #ffb703;
+            color: #000;
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-weight: bold;
+            color: #a0a5c1;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            gap: 5px;
+        }
+
+        .calendar-days div {
+            padding: 8px 0;
+            font-size: 0.95rem;
+            color: #fff;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .calendar-days .today-highlight {
+            background: #ff4a5a !important;
+            color: #fff !important;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(255, 74, 90, 0.6);
+        }
+
+        /* Anniversary Highlight inside Calendar */
+        .calendar-days .anniversary-highlight {
+            border: 1px dashed #ff4a5a;
+            background: rgba(255, 74, 90, 0.15);
+            color: #ff4a5a;
+            font-weight: bold;
+        }
+
+        .calendar-days .anniversary-highlight::after {
+            content: "❤️";
+            position: absolute;
+            font-size: 0.55rem;
+            bottom: -1px;
+            right: 1px;
+        }
+
+        .calendar-days .empty-day {
+            visibility: hidden;
+        }
+
+        /* Special Dates List Box (Under Calendar) */
+        .special-dates-container {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            border-bottom: 4px solid #ff4a5a;
+            text-align: left;
+        }
+
+        .special-dates-title {
+            font-size: 1.05rem;
+            color: #ff4a5a;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 74, 90, 0.2);
+            padding-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .date-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 3px solid #ff4a5a;
+        }
+
+        .date-item.birthday-item {
+            border-left-color: #00c6ff;
+        }
+
+        .date-item-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            font-weight: bold;
+        }
+
+        .date-item-header .event-name { color: #fff; }
+        .date-item-header .event-date { color: #ffb703; }
+
+        .date-item-sub {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #a0a5c1;
+            margin-top: 2px;
+        }
+
+        .countdown-alert {
+            color: #38ef7d;
+            font-weight: 600;
         }
 
         /* Counter Sections Wrapper */
@@ -227,6 +411,8 @@
             display: flex;
             flex-direction: column;
             gap: 25px;
+            flex: 2;
+            min-width: 320px;
         }
 
         /* Standard & Total Counter Containers */
@@ -290,13 +476,30 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
+
+        /* Made by Section Footer Style */
+        .credits-footer {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 15px;
+        }
+
+        .credits-footer span {
+            color: #00c6ff;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(0, 198, 255, 0.4);
+        }
     </style>
 </head>
 <body>
 
     <div class="main-container">
-        <!-- Title (Corrected Spelling: সানজিদা ও সজীব) -->
-        <div class="marriage-title">আমাদের বিবাহ: সানজিদা ও সজিব (San-jida Sojib)</div>
+        <!-- Title (বানান সংশোধন: সজীব) -->
+        <div class="marriage-title"> সানজিদা ও সজিব এর বিবাহ (Sanjida Sojib)</div>
 
         <!-- Clocks & Love Section -->
         <div class="clocks-wrapper">
@@ -321,61 +524,135 @@
                 </div>
             </div>
 
-            <!-- Right: Digital Clock -->
+            <!-- Right: Digital Clock & Bangla Day -->
             <div class="digital-clock-box">
                 <div class="digital-time" id="digital-time">00:00:00 PM</div>
                 <div class="digital-date" id="digital-date">Loading Date...</div>
+                <div class="bangla-day-box" id="bangla-day">আজ...</div>
             </div>
         </div>
 
-        <div class="all-counters-wrapper">
-            <!-- Counter 1: Standard Live Counter -->
-            <div class="counter-container standard-counter">
-                <div class="counter-title">বিবাহিত জীবনের মধুর সময়কাল (Running Live)</div>
-                <div class="counter-grid">
-                    <div class="counter-box">
-                        <div class="counter-number" id="count-days">00</div>
-                        <div class="counter-label">Day</div>
+        <!-- Layout Wrapper for Calendar & Counters Side-by-Side -->
+        <div class="main-content-layout">
+            
+            <!-- Left Section: Interactive Calendar + Special Info Boxes -->
+            <div class="left-calendar-wrapper">
+                <!-- 1. Calendar Panel -->
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button class="calendar-btn" onclick="changeMonth(-1)">◀</button>
+                        <h3 id="calendar-month-year">Month Year</h3>
+                        <button class="calendar-btn" onclick="changeMonth(1)">▶</button>
                     </div>
-                    <div class="counter-box">
-                        <div class="counter-number" id="count-hours">00</div>
-                        <div class="counter-label">Hour</div>
+                    <div class="calendar-weekdays">
+                        <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
                     </div>
-                    <div class="counter-box">
-                        <div class="counter-number" id="count-mins">00</div>
-                        <div class="counter-label">Minute</div>
+                    <div class="calendar-days" id="calendar-days-box">
+                        <!-- Days loaded dynamically by JS -->
                     </div>
-                    <div class="counter-box">
-                        <div class="counter-number" id="count-secs">00</div>
-                        <div class="counter-label">Second</div>
+                </div>
+
+                <!-- 2. Special Remembrance Dates Display Box -->
+                <div class="special-dates-container">
+                    <div class="special-dates-title">💖 আমাদের বিশেষ দিনসমূহ 💖</div>
+                    
+                    <!-- Marriage Anniversary Info -->
+                    <div class="date-item">
+                        <div class="date-item-header">
+                            <span class="event-name">💍 বিবাহবার্ষিকী</span>
+                            <span class="event-date">২০ শে জুন</span>
+                        </div>
+                        <div class="date-item-sub">
+                            <span id="anniversary-day-name">দিন: ...</span>
+                            <span class="countdown-alert" id="anniversary-countdown">... বাকি আছে</span>
+                        </div>
+                    </div>
+
+                    <!-- Sojib Birthday Info (বানান সংশোধন: সজীব) -->
+                    <div class="date-item birthday-item">
+                        <div class="date-item-header">
+                            <span class="event-name">🎂 আমার জন্মদিন (সজিব)</span>
+                            <span class="event-date">০১ শে জুলাই</span>
+                        </div>
+                        <div class="date-item-sub">
+                            <span id="sojib-day-name">দিন: ...</span>
+                            <span class="countdown-alert" id="sojib-countdown">... বাকি আছে</span>
+                        </div>
+                    </div>
+
+                    <!-- Sanjida Birthday Info -->
+                    <div class="date-item birthday-item">
+                        <div class="date-item-header">
+                            <span class="event-name">💝 বউয়ের জন্মদিন (সানজিদা)</span>
+                            <span class="event-date">১২ ই মার্চ</span>
+                        </div>
+                        <div class="date-item-sub">
+                            <span id="sanjida-day-name">দিন: ...</span>
+                            <span class="countdown-alert" id="sanjida-countdown">... বাকি আছে</span>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Counter 2: Total Converted Live Counter -->
-            <div class="counter-container total-counter">
-                <div class="counter-title">সর্বমোট অতিবাহিত সময় (Total Live Duration)</div>
-                <div class="counter-grid">
-                    <div class="counter-box">
-                        <div class="counter-number" id="total-hours">00</div>
-                        <div class="counter-label">Total Hours</div>
+            <!-- Right Section: Counters -->
+            <div class="all-counters-wrapper">
+                <!-- Counter 1: Standard Live Counter -->
+                <div class="counter-container standard-counter">
+                    <div class="counter-title">বিবাহিত জীবনের মধুর সময়কাল (Running Live)</div>
+                    <div class="counter-grid">
+                        <div class="counter-box">
+                            <div class="counter-number" id="count-days">00</div>
+                            <div class="counter-label">Day</div>
+                        </div>
+                        <div class="counter-box">
+                            <div class="counter-number" id="count-hours">00</div>
+                            <div class="counter-label">Hour</div>
+                        </div>
+                        <div class="counter-box">
+                            <div class="counter-number" id="count-mins">00</div>
+                            <div class="counter-label">Minute</div>
+                        </div>
+                        <div class="counter-box">
+                            <div class="counter-number" id="count-secs">00</div>
+                            <div class="counter-label">Second</div>
+                        </div>
                     </div>
-                    <div class="counter-box">
-                        <div class="counter-number" id="total-mins">00</div>
-                        <div class="counter-label">Total Minutes</div>
-                    </div>
-                    <div class="counter-box">
-                        <div class="counter-number" id="total-secs">00</div>
-                        <div class="counter-label">Total Seconds</div>
+                </div>
+
+                <!-- Counter 2: Total Converted Live Counter -->
+                <div class="counter-container total-counter">
+                    <div class="counter-title">সর্বমোট অতিবাহিত সময় (Total Live Duration)</div>
+                    <div class="counter-grid">
+                        <div class="counter-box">
+                            <div class="counter-number" id="total-hours">00</div>
+                            <div class="counter-label">Total Hours</div>
+                        </div>
+                        <div class="counter-box">
+                            <div class="counter-number" id="total-mins">00</div>
+                            <div class="counter-label">Total Minutes</div>
+                        </div>
+                        <div class="counter-box">
+                            <div class="counter-number" id="total-secs">00</div>
+                            <div class="counter-label">Total Seconds</div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+
+        <!-- Footer Branding Credit Line -->
+        <div class="credits-footer">Made by <span>GM Sojib</span></div>
     </div>
 
     <script>
         // Target Marriage Date: 20 June 2026
         const targetDate = new Date("June 20, 2026 00:00:00").getTime();
+
+        // Bangla Days Array
+        const banglaDays = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+
+        // Calendar variables
+        let currentNavDate = new Date();
 
         function updateClockAndCounter() {
             const now = new Date();
@@ -406,6 +683,9 @@
             // Digital Date Display
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
             document.getElementById('digital-date').innerText = now.toLocaleDateString('en-US', options);
+
+            // Bangla Day Display (অটোমেটিক আপডেট)
+            document.getElementById('bangla-day').innerText = `আজ ${banglaDays[now.getDay()]}`;
 
             // 2. Counter Logic
             const currentTime = now.getTime();
@@ -441,10 +721,109 @@
                 document.getElementById('total-mins').innerText = totalMinutesCalculated.toLocaleString();
                 document.getElementById('total-secs').innerText = totalSecondsCalculated.toLocaleString();
             }
+
+            // 3. Update Upcoming Special Dates Calculations Automatically
+            calculateSpecialDates(now);
         }
 
+        // Calculation Logic for Anniversary and Birthdays for future years
+        function calculateSpecialDates(now) {
+            const currentYear = now.getFullYear();
+
+            // Set dynamic event targets based on timeline progression
+            let anniversaryYear = currentYear;
+            let sojibYear = currentYear;
+            let sanjidaYear = currentYear;
+
+            // Events Objects Setup
+            let annivDate = new Date(`June 20, ${anniversaryYear} 00:00:00`);
+            let sojibDate = new Date(`July 1, ${sojibYear} 00:00:00`);
+            let sanjidaDate = new Date(`March 12, ${sanjidaYear} 00:00:00`);
+
+            // Check if events passed this year; if so, schedule for next year
+            if (now.getTime() > annivDate.getTime() + 86400000) { annivDate.setFullYear(currentYear + 1); }
+            if (now.getTime() > sojibDate.getTime() + 86400000) { sojibDate.setFullYear(currentYear + 1); }
+            if (now.getTime() > sanjidaDate.getTime() + 86400000) { sanjidaDate.setFullYear(currentYear + 1); }
+
+            // UI updates for Dynamic Day Name Text (Bangla)
+            document.getElementById('anniversary-day-name').innerText = `দিন: আগামীবার ${banglaDays[annivDate.getDay()]}`;
+            document.getElementById('sojib-day-name').innerText = `দিন: আগামীবার ${banglaDays[sojibDate.getDay()]}`;
+            document.getElementById('sanjida-day-name').innerText = `দিন: আগামীবার ${banglaDays[sanjidaDate.getDay()]}`;
+
+            // Countdown Logic calculation
+            const diffAnniv = annivDate.getTime() - now.getTime();
+            const diffSojib = sojibDate.getTime() - now.getTime();
+            const diffSanjida = sanjidaDate.getTime() - now.getTime();
+
+            document.getElementById('anniversary-countdown').innerText = formatCountdownString(diffAnniv);
+            document.getElementById('sojib-countdown').innerText = formatCountdownString(diffSojib);
+            document.getElementById('sanjida-countdown').innerText = formatCountdownString(diffSanjida);
+        }
+
+        function formatCountdownString(msDiff) {
+            const totalDays = Math.ceil(msDiff / (1000 * 60 * 60 * 24));
+            if (totalDays === 0 || totalDays === 365) return "🎉 আজই সেই খুশির দিন!";
+            return `${totalDays} দিন বাকি`;
+        }
+
+        // Calendar Builder Logic
+        function generateCalendar(date) {
+            const year = date.getFullYear();
+            const month = date.getMonth();
+
+            const firstDayIndex = new Date(year, month, 1).getDay();
+            const lastDay = new Date(year, month + 1, 0).getDate();
+
+            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            document.getElementById('calendar-month-year').innerText = `${monthNames[month]} ${year}`;
+
+            let daysHTML = "";
+
+            // Empty spaces before first day of the month
+            for (let i = 0; i < firstDayIndex; i++) {
+                daysHTML += `<div class="empty-day"></div>`;
+            }
+
+            // Fill days of the month
+            const today = new Date();
+            for (let day = 1; day <= lastDay; day++) {
+                // If June 20th -> Embed Love Emoji
+                if (month === 5 && day === 20) {
+                    // Check if it's also today's live runtime date
+                    if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+                        daysHTML += `<div class="today-highlight anniversary-highlight">${day}</div>`;
+                    } else {
+                        daysHTML += `<div class="anniversary-highlight">${day}</div>`;
+                    }
+                } else if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+                    daysHTML += `<div class="today-highlight">${day}</div>`;
+                } else {
+                    daysHTML += `<div>${day}</div>`;
+                }
+            }
+
+            document.getElementById('calendar-days-box').innerHTML = daysHTML;
+        }
+
+        function changeMonth(direction) {
+            currentNavDate.setMonth(currentNavDate.getMonth() + direction);
+            generateCalendar(currentNavDate);
+        }
+
+        // Check and automatic shift calendar when a new month starts
+        function checkMonthTransition() {
+            const checkNow = new Date();
+            if (currentNavDate.getMonth() !== checkNow.getMonth() && currentNavDate.getFullYear() === checkNow.getFullYear()) {
+                currentNavDate = new Date();
+                generateCalendar(currentNavDate);
+            }
+        }
+
+        // Init Calls
         setInterval(updateClockAndCounter, 1000);
+        setInterval(checkMonthTransition, 60000); // Check every minute for automatic month change
         updateClockAndCounter();
+        generateCalendar(currentNavDate);
     </script>
 </body>
 </html>
