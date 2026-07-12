@@ -7,6 +7,7 @@
   OneSignalDeferred.push(async function(OneSignal) {
     await OneSignal.init({
       appId: "5634ea62-e70c-4d9a-bd5f-c18056d013e6",
+        serviceWorkerParam: { scope: "/Time-of-marriage/" },
       notifyButton: {
         enable: true, /* এটা দিলে ওয়েবসাইটের নিচে একটা ছোট ঘণ্টার মতো আইকন আসবে */
       },
