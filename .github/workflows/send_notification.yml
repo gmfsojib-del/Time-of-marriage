@@ -1,0 +1,27 @@
+name: Send OneSignal Notification
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: # এর মাধ্যমে আপনি নিজে বাটন টিপেও নোটিফিকেশন চেক করতে পারবেন
+
+jobs:
+  send_notification:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Push Notification via OneSignal
+        run: |
+          curl --request POST \
+            --url https://onesignal.com/api/v1/notifications \
+            --header 'Authorization: Basic ${{ secrets.ONESIGNAL_REST_KEY }}' \
+            --header 'accept: application/json' \
+            --header 'content-type: application/json' \
+            --data '
+            {
+              "app_id": "${{ secrets.ONESIGNAL_APP_ID }}",
+              "included_segments": ["All"],
+              "contents": {"en": "হ্যালো সজীব ভাই! আপনার ওয়েবসাইট থেকে টেস্ট নোটিফিকেশন পাঠানো হয়েছে। 🎉"},
+              "headings": {"en": "টেস্ট নোটিফিকেশন"}
+            }
+            '
