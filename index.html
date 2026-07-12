@@ -55,10 +55,10 @@
             margin-bottom: 40px;
         }
 
-        /* Analog Clock */
+        /* Analog Clock with Numbers */
         .analog-clock {
-            width: 200px;
-            height: 200px;
+            width: 210px;
+            height: 210px;
             border: 5px solid #ff4a5a;
             border-radius: 50%;
             position: relative;
@@ -79,6 +79,21 @@
             z-index: 10;
         }
 
+        /* Clock Numbers Style */
+        .clock-number {
+            position: absolute;
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.85);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .n12 { top: 10px; left: 50%; transform: translateX(-50%); }
+        .n3  { right: 15px; top: 50%; transform: translateY(-50%); }
+        .n6  { bottom: 10px; left: 50%; transform: translateX(-50%); }
+        .n9  { left: 15px; top: 50%; transform: translateY(-50%); }
+
+        /* Hands Style */
         .hand {
             position: absolute;
             bottom: 50%;
@@ -89,23 +104,26 @@
 
         .hour-hand {
             width: 5px;
-            height: 45px;
+            height: 50px;
             background: #fff;
             margin-left: -2.5px;
+            z-index: 3;
         }
 
         .minute-hand {
             width: 3.5px;
-            height: 65px;
+            height: 70px;
             background: #38ef7d;
             margin-left: -1.75px;
+            z-index: 2;
         }
 
         .second-hand {
             width: 1.5px;
-            height: 75px;
+            height: 80px;
             background: #ff4a5a;
             margin-left: -0.75px;
+            z-index: 1;
         }
 
         /* Heart / Love Shape Component */
@@ -122,11 +140,11 @@
             position: absolute;
             width: 140px;
             height: 140px;
-            background-color: rgba(255, 74, 90, 0.15);
-            border: 2px solid #ff4a5a;
             transform: rotate(-45deg);
             box-shadow: 0 0 25px rgba(255, 74, 90, 0.4);
             animation: pulse 1.5s infinite alternate;
+            background: linear-gradient(135deg, #2b1219, #1f213a);
+            border: 2px solid #ff4a5a;
         }
 
         .heart-shape:before,
@@ -135,9 +153,9 @@
             position: absolute;
             width: 140px;
             height: 140px;
-            background-color: rgba(255, 74, 90, 0.15);
             border: 2px solid #ff4a5a;
             border-radius: 50%;
+            background: linear-gradient(135deg, #2b1219, #1f213a);
         }
 
         .heart-shape:before {
@@ -145,8 +163,6 @@
             left: 0;
             border-bottom: none;
             border-right: none;
-            background-color: rgba(31, 23, 35, 0.95); /* matching body backdrop */
-            background: linear-gradient(135deg, #2b1219, #1f213a);
         }
 
         .heart-shape:after {
@@ -154,12 +170,6 @@
             left: 70px;
             border-bottom: none;
             border-left: none;
-            background: linear-gradient(135deg, #2b1219, #1f213a);
-        }
-        
-        /* standard solid background fix for weasy/browsers rendering overlapping circles */
-        .heart-shape {
-            background: linear-gradient(135deg, #2b1219, #1f213a);
         }
 
         .love-text {
@@ -212,23 +222,39 @@
             letter-spacing: 1px;
         }
 
-        /* Counter Section */
+        /* Counter Sections Wrapper */
+        .all-counters-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Standard & Total Counter Containers */
         .counter-container {
             background: rgba(0, 0, 0, 0.4);
             padding: 25px;
             border-radius: 18px;
-            border-top: 4px solid #00c6ff;
             box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .standard-counter {
+            border-top: 4px solid #00c6ff;
+        }
+
+        .total-counter {
+            border-top: 4px solid #e100ff;
         }
 
         .counter-title {
             font-size: 1.2rem;
-            color: #00c6ff;
             margin-bottom: 20px;
             text-transform: uppercase;
             letter-spacing: 2px;
             font-weight: 600;
         }
+        
+        .standard-counter .counter-title { color: #00c6ff; }
+        .total-counter .counter-title { color: #e100ff; }
 
         .counter-grid {
             display: flex;
@@ -242,8 +268,12 @@
             border: 1px solid rgba(255, 255, 255, 0.06);
             padding: 18px;
             border-radius: 12px;
-            min-width: 110px;
+            min-width: 115px;
             box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .total-counter .counter-box {
+            min-width: 160px;
         }
 
         .counter-number {
@@ -265,15 +295,24 @@
 <body>
 
     <div class="main-container">
-        <div class="marriage-title">আমাদের বিবাহ: সানজিদা ও সজীব (San-jida Sojib)</div>
+        <!-- Title (Corrected Spelling: সানজিদা ও সজীব) -->
+        <div class="marriage-title">আমাদের বিবাহ: সানজিদা ও সজিব (San-jida Sojib)</div>
 
+        <!-- Clocks & Love Section -->
         <div class="clocks-wrapper">
+            <!-- Left: Analog Clock with Numbers -->
             <div class="analog-clock">
+                <div class="clock-number n12">12</div>
+                <div class="clock-number n3">3</div>
+                <div class="clock-number n6">6</div>
+                <div class="clock-number n9">9</div>
+                
                 <div class="hand hour-hand" id="hour-hand"></div>
                 <div class="hand minute-hand" id="minute-hand"></div>
                 <div class="hand second-hand" id="second-hand"></div>
             </div>
 
+            <!-- Middle: Love Shape with Marriage Date -->
             <div class="love-container">
                 <div class="heart-shape"></div>
                 <div class="love-text">
@@ -282,37 +321,60 @@
                 </div>
             </div>
 
+            <!-- Right: Digital Clock -->
             <div class="digital-clock-box">
                 <div class="digital-time" id="digital-time">00:00:00 PM</div>
                 <div class="digital-date" id="digital-date">Loading Date...</div>
             </div>
         </div>
 
-        <div class="counter-container">
-            <div class="counter-title">বিবাহিত জীবনের মধুর সময়কাল (Running Live)</div>
-            <div class="counter-grid">
-                <div class="counter-box">
-                    <div class="counter-number" id="count-days">00</div>
-                    <div class="counter-label">Day</div>
+        <div class="all-counters-wrapper">
+            <!-- Counter 1: Standard Live Counter -->
+            <div class="counter-container standard-counter">
+                <div class="counter-title">বিবাহিত জীবনের মধুর সময়কাল (Running Live)</div>
+                <div class="counter-grid">
+                    <div class="counter-box">
+                        <div class="counter-number" id="count-days">00</div>
+                        <div class="counter-label">Day</div>
+                    </div>
+                    <div class="counter-box">
+                        <div class="counter-number" id="count-hours">00</div>
+                        <div class="counter-label">Hour</div>
+                    </div>
+                    <div class="counter-box">
+                        <div class="counter-number" id="count-mins">00</div>
+                        <div class="counter-label">Minute</div>
+                    </div>
+                    <div class="counter-box">
+                        <div class="counter-number" id="count-secs">00</div>
+                        <div class="counter-label">Second</div>
+                    </div>
                 </div>
-                <div class="counter-box">
-                    <div class="counter-number" id="count-hours">00</div>
-                    <div class="counter-label">Hour</div>
-                </div>
-                <div class="counter-box">
-                    <div class="counter-number" id="count-mins">00</div>
-                    <div class="counter-label">Minute</div>
-                </div>
-                <div class="counter-box">
-                    <div class="counter-number" id="count-secs">00</div>
-                    <div class="counter-label">Second</div>
+            </div>
+
+            <!-- Counter 2: Total Converted Live Counter -->
+            <div class="counter-container total-counter">
+                <div class="counter-title">সর্বমোট অতিবাহিত সময় (Total Live Duration)</div>
+                <div class="counter-grid">
+                    <div class="counter-box">
+                        <div class="counter-number" id="total-hours">00</div>
+                        <div class="counter-label">Total Hours</div>
+                    </div>
+                    <div class="counter-box">
+                        <div class="counter-number" id="total-mins">00</div>
+                        <div class="counter-label">Total Minutes</div>
+                    </div>
+                    <div class="counter-box">
+                        <div class="counter-number" id="total-secs">00</div>
+                        <div class="counter-label">Total Seconds</div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        // Corrected Target Marriage Date: 20 June 2026 (00:00:00)
+        // Target Marriage Date: 20 June 2026
         const targetDate = new Date("June 20, 2026 00:00:00").getTime();
 
         function updateClockAndCounter() {
@@ -341,22 +403,25 @@
 
             document.getElementById('digital-time').innerText = `${displayHours}:${displayMinutes}:${displaySeconds} ${ampm}`;
 
-            // Digital Date & Day Display
+            // Digital Date Display
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
             document.getElementById('digital-date').innerText = now.toLocaleDateString('en-US', options);
 
-            // 2. Lifetime Counter Logic (From 20/06/2026 to Present Live)
+            // 2. Counter Logic
             const currentTime = now.getTime();
             let difference = currentTime - targetDate;
 
             if (difference < 0) {
-                // Safe check if date is in future
                 document.getElementById('count-days').innerText = "00";
                 document.getElementById('count-hours').innerText = "00";
                 document.getElementById('count-mins').innerText = "00";
                 document.getElementById('count-secs').innerText = "00";
+                
+                document.getElementById('total-hours').innerText = "00";
+                document.getElementById('total-mins').innerText = "00";
+                document.getElementById('total-secs').innerText = "00";
             } else {
-                // Time calculations
+                // --- COUNTER 1: Standard Breakdown ---
                 const days = Math.floor(difference / (1000 * 60 * 60 * 24));
                 const dHours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
                 const dMins = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
@@ -366,13 +431,19 @@
                 document.getElementById('count-hours').innerText = dHours < 10 ? '0' + dHours : dHours;
                 document.getElementById('count-mins').innerText = dMins < 10 ? '0' + dMins : dMins;
                 document.getElementById('count-secs').innerText = dSecs < 10 ? '0' + dSecs : dSecs;
+
+                // --- COUNTER 2: Total Cumulative Conversion ---
+                const totalHoursCalculated = Math.floor(difference / (1000 * 60 * 60));
+                const totalMinutesCalculated = Math.floor(difference / (1000 * 60));
+                const totalSecondsCalculated = Math.floor(difference / 1000);
+
+                document.getElementById('total-hours').innerText = totalHoursCalculated.toLocaleString();
+                document.getElementById('total-mins').innerText = totalMinutesCalculated.toLocaleString();
+                document.getElementById('total-secs').innerText = totalSecondsCalculated.toLocaleString();
             }
         }
 
-        // Run every 1 second
         setInterval(updateClockAndCounter, 1000);
-        
-        // Initial run
         updateClockAndCounter();
     </script>
 </body>
