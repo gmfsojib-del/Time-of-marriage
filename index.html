@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js" async=""></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "5634ea62-e70c-4d9a-bd5f-c18056d013e6",
+      safari_web_id: "",
+      notifyButton: {
+        enable: true, /* এটা দিলে ওয়েবসাইটের নিচে একটা ছোট ঘণ্টার মতো আইকন আসবে */
+      },
+    });
+  });
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sanjida & Sojib - Lifetime Clock</title>
