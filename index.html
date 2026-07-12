@@ -746,9 +746,9 @@
             if (now.getTime() > sanjidaDate.getTime() + 86400000) { sanjidaDate.setFullYear(currentYear + 1); }
 
             // UI updates for Dynamic Day Name Text (Bangla)
-            document.getElementById('anniversary-day-name').innerText = `দিন: আগামীবার ${banglaDays[annivDate.getDay()]}`;
-            document.getElementById('sojib-day-name').innerText = `দিন: আগামীবার ${banglaDays[sojibDate.getDay()]}`;
-            document.getElementById('sanjida-day-name').innerText = `দিন: আগামীবার ${banglaDays[sanjidaDate.getDay()]}`;
+            document.getElementById('anniversary-day-name').innerText = `দিন:  ${banglaDays[annivDate.getDay()]}`;
+            document.getElementById('sojib-day-name').innerText = `দিন: ${banglaDays[sojibDate.getDay()]}`;
+            document.getElementById('sanjida-day-name').innerText = `দিন:  ${banglaDays[sanjidaDate.getDay()]}`;
 
             // Countdown Logic calculation
             const diffAnniv = annivDate.getTime() - now.getTime();
